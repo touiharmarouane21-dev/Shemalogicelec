@@ -168,7 +168,7 @@ if r:
     data={"format":"Shemalogicelec-v1","expression":r["expr"],"variables":r["vs"],"output":r["out"],"gates":r["gs"],"components":comps,
           "pin_assignments":{gid:{"ic":v["ic"],"input_pins":v["pins"][:2],"output_pin":v["pins"][2]} for gid,v in r["pins"].items()},
           "power":{"VCC_pin":14,"GND_pin":7,"supply_V":5},"truth_table":truth}
-    st.download_button("Télécharger le JSON",json.dumps(data,indent=2,ensure_ascii=False),file_name="electroai_boolean.json",mime="application/json")
+    st.download_button("Télécharger le JSON",json.dumps(data,indent=2,ensure_ascii=False),file_name="shemalogicelec.json",mime="application/json")
 with st.expander("Exemples"):
     st.code("(!A AND B) OR (A AND C)\nA' . B + A . C\n(A + B') . C\nA XOR B")
-st.caption("ElectroAI Boolean v1 — outil pédagogique, brochage indicatif, non certifié.")
+st.caption("shemalogicelec v1 — outil pédagogique, brochage indicatif, non certifié.")
