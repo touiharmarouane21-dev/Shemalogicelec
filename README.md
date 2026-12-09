@@ -1,3 +1,5 @@
+
+## Shemalogicelec Version 1
 shemalogicelec est un outil pour passer d'une équation logique à un vrai montage électronique.
 Tu écris une expression comme A.B + A'.C et elle te donne :
 	•	le schéma des portes logiques (AND, OR, NOT, XOR)
@@ -7,8 +9,6 @@ Tu écris une expression comme A.B + A'.C et elle te donne :
 	•	un export JSON du résultat
 L'appli partage les portes identiques pour économiser des composants, et ajoute automatiquement des circuits intégrés quand un seul ne suffit pas.
 Utile pour les étudiants en électronique numérique, les TP et les petits montages sur breadboard.
-
-# Shemalogicelec Version 1
 
 # Windows
 1. Installe Python 3.11+ depuis https://www.python.org/downloads/ (coche Add Python to PATH).
