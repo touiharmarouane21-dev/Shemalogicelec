@@ -3,8 +3,8 @@ import streamlit as st, re, itertools, json
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
-st.set_page_config(page_title="ElectroAI Boolean", page_icon="⚡", layout="wide")
-st.title("⚡ ElectroAI — Booléen → circuit logique")
+st.set_page_config(page_title="shemalogicelec", page_icon="⚡", layout="wide")
+st.title("⚡ shemalogicelec V1 — ABC → circuit logique")
 st.caption("Prototype gratuit, local et sans API. Convertit une expression en portes logiques, brochage indicatif et table de vérité.")
 st.warning("Outil pédagogique : vérifie les fiches techniques exactes avant tout câblage réel.")
 
