@@ -165,7 +165,7 @@ if r:
         vv=dict(zip(r["vs"],bits)); truth.append({**vv,"S":int(ev(r["ast"],vv))})
     st.dataframe(pd.DataFrame(truth),hide_index=True,use_container_width=True)
     st.subheader("6. Export JSON")
-    data={"format":"ElectroAI-Boolean-v1","expression":r["expr"],"variables":r["vs"],"output":r["out"],"gates":r["gs"],"components":comps,
+    data={"format":"Shemalogicelec-v1","expression":r["expr"],"variables":r["vs"],"output":r["out"],"gates":r["gs"],"components":comps,
           "pin_assignments":{gid:{"ic":v["ic"],"input_pins":v["pins"][:2],"output_pin":v["pins"][2]} for gid,v in r["pins"].items()},
           "power":{"VCC_pin":14,"GND_pin":7,"supply_V":5},"truth_table":truth}
     st.download_button("Télécharger le JSON",json.dumps(data,indent=2,ensure_ascii=False),file_name="electroai_boolean.json",mime="application/json")
