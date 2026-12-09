@@ -1,5 +1,5 @@
 
-## Shemalogicelec Version 1
+# Shemalogicelec Version 1
 shemalogicelec est un outil pour passer d'une équation logique à un vrai montage électronique.
 Tu écris une expression comme A.B + A'.C et elle te donne :
 	•	le schéma des portes logiques (AND, OR, NOT, XOR)
@@ -10,13 +10,13 @@ Tu écris une expression comme A.B + A'.C et elle te donne :
 L'appli partage les portes identiques pour économiser des composants, et ajoute automatiquement des circuits intégrés quand un seul ne suffit pas.
 Utile pour les étudiants en électronique numérique, les TP et les petits montages sur breadboard.
 
-# Windows
+## Windows
 1. Installe Python 3.11+ depuis https://www.python.org/downloads/ (coche Add Python to PATH).
 2. Décompresse ce ZIP.
 3. Double-clique sur `lancer_windows.bat`.
 4. Au premier lancement, les dépendances s'installent. Ouvre http://localhost:8501.
 
-# macOS / Linux
+## macOS / Linux
 Dans le terminal, depuis le dossier :
 ```bash
 python3 -m venv .venv
@@ -26,7 +26,7 @@ streamlit run app.py
 ```
 Puis ouvre http://localhost:8501.
 
-# Syntaxe acceptée
+## Syntaxe acceptée
 NON : `!A`, `~A`, `¬A`, `A'`
 ET : `A . B`, `A*B`, `A AND B`
 OU : `A+B`, `A OR B`
@@ -35,7 +35,7 @@ Parenthèses : `(A+B) . C`
 
 Exemple : `A' . B + A . C`. Écris les ET explicitement : la juxtaposition `A'B` n'est pas encore prise en charge.
 
-# Limites et sécurité
+## Limites et sécurité
 - Jusqu'à 8 variables.
 - Pas encore de simplification de Karnaugh.
 - Un seul CI par type de porte est attribué dans cette version ; si trop de portes sont nécessaires, l'application affiche une erreur.
