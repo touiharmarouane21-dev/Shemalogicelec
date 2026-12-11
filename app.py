@@ -223,7 +223,7 @@ if r:
     result=int(ev(r['ast'],sim)); st.metric('Sortie S',result,delta='Niveau logique haut' if result else 'Niveau logique bas')
     st.subheader('8. Export du projet')
     payload={'format':'shemalogicelecV2','expression':r['expr'],'simplified_expression':fmt(r['simp']),'variables':r['vars'],'gates':r['gates'],'pin_assignments':r['pins'],'truth_table':r['truth'],'notes':'Brochage pédagogique à vérifier sur la fiche technique du fabricant.'}
-    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='shemalogicelecV2.json',mime='application/json')
+    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='electroai_boolean_v2.json',mime='application/json')
     csv=pd.DataFrame(r['truth']).to_csv(index=False).encode('utf-8')
     st.download_button('Télécharger la table de vérité CSV',csv,file_name='table_verite.csv',mime='text/csv')
 with st.expander('Exemples à tester'):
