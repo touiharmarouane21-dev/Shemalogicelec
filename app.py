@@ -6,12 +6,13 @@ from matplotlib.patches import Rectangle, Circle
 from sympy import symbols, Symbol
 from sympy.logic.boolalg import And, Or, Not, Xor, true, false, simplify_logic
 
-st.set_page_config(page_title='ElectroAI Boolean V2', page_icon='⚡', layout='wide')
-st.title('⚡shemalogicelec V2')
+st.set_page_config(page_title='ElectroAI Boolean V2.1', page_icon='⚡', layout='wide')
+st.title('⚡ ElectroAI — Boolean V2.1')
 st.caption('Conception logique • simplification • Karnaugh • brochage multi-CI • simulation')
 st.warning('Outil pédagogique. Vérifie toujours les fiches techniques du fabricant avant un câblage réel.')
 
-TOKEN = re.compile(r"\s*(NAND|NOR|XOR|XNOR|AND|OR|NOT|[A-Za-z][A-Za-z0-9_]*|[()+*.&|!~^¬'’])", re.I)
+KEYWORDS={'NAND','NOR','XOR','XNOR','AND','OR','NOT'}
+TOKEN = re.compile(r"\s*((?:NAND|NOR|XOR|XNOR|AND|OR|NOT)\b|[A-Za-z][A-Za-z0-9_]*|[()+*.&|!~^¬'’])", re.I)
 
 class Parser:
     def __init__(self, text):
@@ -54,6 +55,8 @@ class Parser:
         elif t=='(':
             self.take(); n=self.or_expr()
             if self.take()!=')': raise ValueError('Parenthèse fermante manquante.')
+        elif t and t.upper() in KEYWORDS:
+            raise ValueError(f'Opérande attendu près de « {t} »')
         elif t and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',t):
             self.take(); n=('VAR',t.upper())
         else: raise ValueError(f'Variable ou parenthèse attendue, reçu : {t}')
@@ -70,6 +73,7 @@ def vars_of(n):
 
 def ev(n,v):
     if n[0]=='VAR': return bool(v[n[1]])
+    if n[0]=='CONST': return bool(n[1])
     if n[0]=='NOT': return not ev(n[1],v)
     a,b=ev(n[1],v),ev(n[2],v)
     return {'AND':a and b,'OR':a or b,'XOR':a!=b,'XNOR':a==b,'NAND':not(a and b),'NOR':not(a or b)}[n[0]]
@@ -112,11 +116,15 @@ PINMAP={
 }
 
 def make_gates(n):
-    gates=[]
+    gates=[]; seen={}
     def walk(x):
-        if x[0] in ('VAR','CONST'): return x[1] if x[0]=='VAR' else str(x[1])
+        if x[0]=='VAR': return x[1]
+        if x[0]=='CONST': return str(x[1])
         ins=[walk(y) for y in x[1:]]
-        gid=f'G{len(gates)+1}'; gates.append({'id':gid,'type':x[0],'inputs':ins}); return gid
+        if x[0] in ('AND','OR','XOR','XNOR','NAND','NOR'): ins.sort()   # commutatif
+        key=(x[0],tuple(ins))
+        if key in seen: return seen[key]
+        gid=f'G{len(gates)+1}'; gates.append({'id':gid,'type':x[0],'inputs':ins}); seen[key]=gid; return gid
     out=walk(n); return gates,out
 
 def assign_pins(gates):
@@ -183,11 +191,16 @@ if st.button('Analyser et générer le circuit',type='primary'):
         if not vs: raise ValueError('L’équation doit contenir au moins une variable.')
         if len(vs)>8: raise ValueError('Maximum 8 variables pour la table de vérité.')
         syms={v:symbols(v) for v in vs}; simp_ast=from_sympy(simplify_logic(to_sympy(ast,syms),form='dnf')) if simplify else ast
+        orig_gates,_=make_gates(ast); used_simplified=False
+        if simplify:
+            cand_gates,_=make_gates(simp_ast)
+            if len(cand_gates)<len(orig_gates): used_simplified=True
+            else: simp_ast=ast
         gates,out=make_gates(simp_ast); pins,counters=assign_pins(gates)
         truth=[]
         for bits in itertools.product([0,1],repeat=len(vs)):
             vv=dict(zip(vs,bits)); truth.append({**vv,'S':int(ev(ast,vv)),'S simplifiée':int(ev(simp_ast,vv))})
-        st.session_state.result={'ast':ast,'simp':simp_ast,'vars':vs,'gates':gates,'out':out,'pins':pins,'counters':counters,'truth':truth,'expr':expr,'simplified':simplify}
+        st.session_state.result={'ast':ast,'simp':simp_ast,'vars':vs,'gates':gates,'out':out,'pins':pins,'counters':counters,'truth':truth,'expr':expr,'simplified':simplify,'used_simplified':used_simplified,'orig_count':len(orig_gates)}
     except Exception as e: st.error(str(e))
 
 r=st.session_state.get('result')
@@ -195,9 +208,10 @@ if r:
     st.divider(); st.subheader('2. Résultat de l’analyse')
     a,b,c=st.columns(3); a.metric('Variables',len(r['vars'])); b.metric('Portes logiques',len(r['gates'])); c.metric('Circuits intégrés',sum(v for v in r['counters'].values()) and sum(math.ceil(v/len(PINMAP[k][1])) for k,v in r['counters'].items()) or 0)
     st.write('**Équation initiale :**',fmt(r['ast']))
-    st.success('**Équation simplifiée :** '+fmt(r['simp']))
-    original_gates,_=make_gates(r['ast']); st.caption(f"Portes avant simplification : {len(original_gates)} • après : {len(r['gates'])}")
-    st.subheader('3. Schéma logique généré'); st.pyplot(draw(r['gates'],r['out']),use_container_width=True)
+    if r['used_simplified']: st.success('**Équation simplifiée :** '+fmt(r['simp']))
+    elif r['simplified']: st.info("La forme simplifiée n'aurait pas réduit le nombre de portes : ton équation d'origine est conservée pour le schéma.")
+    st.caption(f"Portes avant simplification : {r['orig_count']} • utilisées : {len(r['gates'])}")
+    st.subheader('3. Schéma logique généré'); fig=draw(r['gates'],r['out']); st.pyplot(fig,use_container_width=True); plt.close(fig)
     st.subheader('4. Composants et brochage')
     component_rows=[]
     for typ,count in r['counters'].items():
@@ -213,7 +227,12 @@ if r:
     st.subheader('5. Table de vérité'); st.dataframe(pd.DataFrame(r['truth']),hide_index=True,use_container_width=True)
     if show_kmap:
         km=kmap_frame(r['ast'],r['vars'])
-        if km is not None: st.subheader('6. Carte de Karnaugh'); st.caption('Lignes et colonnes en ordre Gray. Les regroupements ne sont pas dessinés automatiquement ; la formule simplifiée est affichée plus haut.'); st.dataframe(km,use_container_width=True)
+        if km is not None:
+            st.subheader('6. Carte de Karnaugh')
+            nv=len(r['vars']); rn=''.join(r['vars'][:1] if nv<=3 else r['vars'][:2]); cn=''.join(r['vars'][1:] if nv<=3 else r['vars'][2:])
+            st.caption(f'Lignes : {rn} • Colonnes : {cn} • ordre Gray (une seule variable change d’une case à l’autre, y compris entre la première et la dernière). Les cases à 1 sont colorées.')
+            km2=km.copy(); km2.index.name=f'{rn} \\ {cn}'
+            st.dataframe(km2.style.map(lambda v:'background-color:#2e7d32;color:white;font-weight:bold' if v==1 else 'color:#888'),use_container_width=True)
         else: st.info('La carte de Karnaugh est affichée pour 2 à 4 variables.')
     st.subheader('7. Simulation interactive')
     st.caption('Change les interrupteurs pour tester la sortie du circuit. La simulation utilise l’équation initiale.')
@@ -222,10 +241,10 @@ if r:
     for i,v in enumerate(r['vars']): sim[v]=cc[i%len(cc)].toggle(v,value=False,key='sim_'+v)
     result=int(ev(r['ast'],sim)); st.metric('Sortie S',result,delta='Niveau logique haut' if result else 'Niveau logique bas')
     st.subheader('8. Export du projet')
-    payload={'format':'ShemalogicelecV2','expression':r['expr'],'simplified_expression':fmt(r['simp']),'variables':r['vars'],'gates':r['gates'],'pin_assignments':r['pins'],'truth_table':r['truth'],'notes':'Brochage pédagogique à vérifier sur la fiche technique du fabricant.'}
-    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='ShemalogicelecV2.json',mime='application/json')
+    payload={'format':'ElectroAI-Boolean-v2','expression':r['expr'],'simplified_expression':fmt(r['simp']),'variables':r['vars'],'gates':r['gates'],'pin_assignments':r['pins'],'truth_table':r['truth'],'notes':'Brochage pédagogique à vérifier sur la fiche technique du fabricant.'}
+    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='electroai_boolean_v2.json',mime='application/json')
     csv=pd.DataFrame(r['truth']).to_csv(index=False).encode('utf-8')
     st.download_button('Télécharger la table de vérité CSV',csv,file_name='table_verite.csv',mime='text/csv')
 with st.expander('Exemples à tester'):
     st.code("A' . B + A . C\n(A + B') . C\nA XOR B\n(A NAND B) OR C\nA NOR B")
-st.caption('ShemalogicelecV2 • local et gratuit • outil pédagogique non certifié.')
+st.caption('ElectroAI Boolean V2.1 • local et gratuit • outil pédagogique non certifié.')
