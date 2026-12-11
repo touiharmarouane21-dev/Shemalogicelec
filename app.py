@@ -6,8 +6,8 @@ from matplotlib.patches import Rectangle, Circle
 from sympy import symbols, Symbol
 from sympy.logic.boolalg import And, Or, Not, Xor, true, false, simplify_logic
 
-st.set_page_config(page_title='ElectroAI Boolean V2.1', page_icon='⚡', layout='wide')
-st.title('⚡ ElectroAI — Boolean V2.1')
+st.set_page_config(page_title='Shemalogicelec V2.1', page_icon='⚡', layout='wide')
+st.title('⚡ Shemalogicelec V2.1')
 st.caption('Conception logique • simplification • Karnaugh • brochage multi-CI • simulation')
 st.warning('Outil pédagogique. Vérifie toujours les fiches techniques du fabricant avant un câblage réel.')
 
@@ -241,10 +241,10 @@ if r:
     for i,v in enumerate(r['vars']): sim[v]=cc[i%len(cc)].toggle(v,value=False,key='sim_'+v)
     result=int(ev(r['ast'],sim)); st.metric('Sortie S',result,delta='Niveau logique haut' if result else 'Niveau logique bas')
     st.subheader('8. Export du projet')
-    payload={'format':'ElectroAI-Boolean-v2','expression':r['expr'],'simplified_expression':fmt(r['simp']),'variables':r['vars'],'gates':r['gates'],'pin_assignments':r['pins'],'truth_table':r['truth'],'notes':'Brochage pédagogique à vérifier sur la fiche technique du fabricant.'}
-    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='electroai_boolean_v2.json',mime='application/json')
+    payload={'format':'Shemalogicelec-v2','expression':r['expr'],'simplified_expression':fmt(r['simp']),'variables':r['vars'],'gates':r['gates'],'pin_assignments':r['pins'],'truth_table':r['truth'],'notes':'Brochage pédagogique à vérifier sur la fiche technique du fabricant.'}
+    st.download_button('Télécharger le projet JSON',json.dumps(payload,indent=2,ensure_ascii=False),file_name='Shemalogicelec_v2.json',mime='application/json')
     csv=pd.DataFrame(r['truth']).to_csv(index=False).encode('utf-8')
     st.download_button('Télécharger la table de vérité CSV',csv,file_name='table_verite.csv',mime='text/csv')
 with st.expander('Exemples à tester'):
     st.code("A' . B + A . C\n(A + B') . C\nA XOR B\n(A NAND B) OR C\nA NOR B")
-st.caption('ElectroAI Boolean V2.1 • local et gratuit • outil pédagogique non certifié.')
+st.caption('ShemalogicelecV2.1 • local et gratuit • outil pédagogique non certifié.')
