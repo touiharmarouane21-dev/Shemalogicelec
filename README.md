@@ -1,4 +1,4 @@
-## Nouveautés V2
+# Nouveautés Shemalogicelec V2
 - Simplification automatique de l'expression (SymPy).
 - Carte de Karnaugh pour 2 à 4 variables (ordre Gray).
 - Portes NAND et NOR, en plus de AND, OR, NOT et XOR.
@@ -6,7 +6,7 @@
 - Simulateur interactif avec interrupteurs et sortie logique.
 - Export JSON du projet et CSV de la table de vérité.
 
-# Shemalogicelec Version 1
+## Shemalogicelec Version 1
 shemalogicelec est un outil pour passer d'une équation logique à un vrai montage électronique.
 Tu écris une expression comme A.B + A'.C et elle te donne :
 	•	le schéma des portes logiques (AND, OR, NOT, XOR)
