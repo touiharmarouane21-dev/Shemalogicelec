@@ -9,11 +9,11 @@
 ## Shemalogicelec Version 1
 shemalogicelec est un outil pour passer d'une équation logique à un vrai montage électronique.
 Tu écris une expression comme A.B + A'.C et elle te donne :
-	1)	le schéma des portes logiques (AND, OR, NOT, XOR)
-	2)	la table de vérité complète
-	3)	la liste des composants (circuits 74HC04, 74HC08, 74HC32, 74HC86) avec la quantité exacte
-	4)	le câblage broche par broche, puce par puce
-	5)	un export JSON du résultat
+	1.	le schéma des portes logiques (AND, OR, NOT, XOR)
+	2.	la table de vérité complète
+	3.	la liste des composants (circuits 74HC04, 74HC08, 74HC32, 74HC86) avec la quantité exacte
+	4.	le câblage broche par broche, puce par puce
+	5.	un export JSON du résultat
 L'appli partage les portes identiques pour économiser des composants, et ajoute automatiquement des circuits intégrés quand un seul ne suffit pas.
 Utile pour les étudiants en électronique numérique, les TP et les petits montages sur breadboard.
 
