@@ -43,9 +43,10 @@ Parenthèses : `(A+B) . C`
 Exemple : `A' . B + A . C`. Écris les ET explicitement : la juxtaposition `A'B` n'est pas encore prise en charge.
 
 ## Limites et sécurité
-- Jusqu'à 8 variables.
-- Pas encore de simplification de Karnaugh.
-- Un seul CI par type de porte est attribué dans cette version ; si trop de portes sont nécessaires, l'application affiche une erreur.
-- Brochage DIP-14 classique des 74HC04/08/32/86 : vérifier impérativement la fiche technique du fabricant.
-- Chaque CI : broche 14 au +5 V, broche 7 au GND. Ajouter un condensateur de découplage 100 nF. Les entrées CMOS inutilisées doivent être fixées à 0 ou 1.
-- Outil pédagogique, pas un outil certifié pour montage réel.
+- Jusqu'à 8 variables pour la table de vérité ; Karnaugh affiché de 2 à 4 variables.
+- La carte de Karnaugh affiche les valeurs en ordre Gray ; les regroupements ne sont pas dessinés automatiquement.
+- Les portes XNOR sont acceptées dans les équations mais sont converties lors de la simplification en portes de base (AND/OR/NOT/XOR).
+- Brochage indicatif pour les familles 74HC04/00/08/02/32/86 en DIP-14. Vérifier la fiche technique exacte du fabricant et la variante achetée.
+- Pour tous les CI DIP-14 concernés : alimentation typique VCC broche 14 et GND broche 7, à confirmer sur la documentation constructeur. Ajouter un condensateur de découplage 100 nF par CI.
+- Fixer les entrées CMOS inutilisées à un niveau logique défini. Pour une LED, ajouter une résistance série.
+- Outil pédagogique, non certifié pour concevoir ou valider un montage réel.
