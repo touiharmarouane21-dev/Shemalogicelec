@@ -181,7 +181,11 @@ def kmap_frame(ast, variables):
     return pd.DataFrame(data,index=[format(x,f'0{len(rowvars)}b') for x in rows],columns=[format(x,f'0{len(colvars)}b') for x in cols])
 
 st.markdown('### 1. Saisis ton équation')
-st.write("NON : `!A`, `~A`, `¬A`, `A'`  |  ET : `A.B`, `A*B`, `A AND B`  |  OU : `A+B`  |  XOR : `A^B`  |  NAND/NOR : mots-clés")
+st.write("NON : `!A`, `~A`, `¬A`, `A'`  
+|  ET : `A.B`, `A*B`, `A AND B`  
+|OU : `A+B` 
+|XOR : `A^B`  
+| NAND/NOR : mots-clés")
 st.caption("Exemple : `A' . B + A . C`. Les ET doivent être écrits explicitement.")
 expr=st.text_input('Équation booléenne', "(!A AND B) OR (A AND C)")
 col1,col2=st.columns([1,1]); simplify=col1.checkbox('Simplifier automatiquement',value=True); show_kmap=col2.checkbox('Afficher la carte de Karnaugh',value=True)
