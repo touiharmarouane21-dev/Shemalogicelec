@@ -8,7 +8,7 @@ from sympy.logic.boolalg import And, Or, Not, Xor, true, false, simplify_logic
 
 st.set_page_config(page_title='Shemalogicelec V2.1', page_icon='⚡', layout='wide')
 st.title('⚡ Shemalogicelec V2.1')
-st.caption('Conception logique • simplification • Karnaugh • brochage multi-CI • simulation')
+st.caption('Conception logique | simplification | Karnaugh | brochage multi-CI | simulation')
 st.warning('Outil pédagogique. Vérifie toujours les fiches techniques du fabricant avant un câblage réel.')
 
 KEYWORDS={'NAND','NOR','XOR','XNOR','AND','OR','NOT'}
@@ -247,4 +247,4 @@ if r:
     st.download_button('Télécharger la table de vérité CSV',csv,file_name='table_verite.csv',mime='text/csv')
 with st.expander('Exemples à tester'):
     st.code("A' . B + A . C\n(A + B') . C\nA XOR B\n(A NAND B) OR C\nA NOR B")
-st.caption('ShemalogicelecV2.1 • local et gratuit • outil pédagogique non certifié.')
+st.caption('ShemalogicelecV2.1 , local et gratuit , outil pédagogique non certifié.')
