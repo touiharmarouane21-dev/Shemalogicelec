@@ -1,7 +1,7 @@
 # Nouveautés Shemalogicelec V2
 - Simplification automatique de l'expression (SymPy).
 - Carte de Karnaugh pour 2 à 4 variables (ordre Gray).
-- Portes NAND et NOR, en plus de AND, OR, NOT et XOR.
+- Portes AND, OR, NOT et XOR.
 - Attribution des broches sur plusieurs circuits intégrés si nécessaire.
 - Simulateur interactif avec interrupteurs et sortie logique.
 - Export JSON du projet et CSV de la table de vérité.
